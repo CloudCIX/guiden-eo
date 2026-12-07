@@ -4,6 +4,12 @@
 #   docker buildx imagetools inspect ghcr.io/euro-office/documentserver:<tag>
 FROM ghcr.io/euro-office/documentserver:v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
 
+# Ubuntu's security updates published since Euro-Office built its image (its nginx, for one, had four fixable HIGH
+# vulnerabilities in v9.3.8). Keeps each changed package's own config files, so Euro-Office's nginx settings stay.
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confold upgrade \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 LABEL org.opencontainers.image.source="https://github.com/CloudCIX/guiden-eo" \
       org.opencontainers.image.description="Euro-Office Document Server with the CloudCIX Guiden plugin"
 

@@ -5,6 +5,11 @@ that does not match `config.json` or has no section here, and the release notes 
 
 Earlier versions (before 2.5.2) were never tagged; their entries are reconstructed from the commit history.
 
+## 2.6.1 (7 Dec 2026)
+
+- Ubuntu's security updates applied on top of Euro-Office v9.3.8, which was built without them. Its nginx had four
+  fixable HIGH vulnerabilities; the image now has no fixable HIGH or CRITICAL one. No change to what Guiden does.
+
 ## 2.6.0 (17 Nov 2026)
 
 - Built on Euro-Office v9.3.8 (was v9.3.7). No change to what Guiden does.
