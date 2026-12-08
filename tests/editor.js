@@ -72,6 +72,14 @@ async function check(browser, name, ext) {
       .filter({ hasText: /^\s*Guiden\s*$/ })
       .first();
     await tab.waitFor({ state: "visible", timeout: 60000 });
+    // A double-click on a tab collapses the editor's toolbar, and Guiden stops that (scripts/toolbar.js). If a new
+    // Euro-Office draws its toolbar differently, this fails here and not in front of a customer.
+    await page.waitForTimeout(1500);
+    await tab.dblclick({ delay: 60 });
+    await page.waitForTimeout(1500);
+    if (await frame.locator("#toolbar .toolbar.folded").count()) {
+      throw new Error("A double-click on a tab collapsed the toolbar");
+    }
     await tab.click();
     const open = frame
       .getByRole("button", { name: /^Guiden$/ })
@@ -87,7 +95,7 @@ async function check(browser, name, ext) {
     await panel.locator("body").waitFor({ state: "visible", timeout: 30000 });
     const pluginErrors = log.filter(l => /\[pageerror\]|\[error\]/.test(l) && /cloudcix-guiden/.test(l));
     if (pluginErrors.length) throw new Error("Guiden logged errors:\n" + pluginErrors.join("\n"));
-    console.log(`✓ ${name}: Guiden loads, adds its toolbar tab and opens its panel`);
+    console.log(`✓ ${name}: Guiden loads, adds its toolbar tab, keeps the toolbar open and opens its panel`);
   } catch (e) {
     fs.mkdirSync(OUT, { recursive: true });
     await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true }).catch(() => {});

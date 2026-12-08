@@ -5,6 +5,13 @@ that does not match `config.json` or has no section here, and the release notes 
 
 Earlier versions (before 2.5.2) were never tagged; their entries are reconstructed from the commit history.
 
+## 2.6.2 (8 Dec 2026)
+
+- The editor's toolbar no longer collapses when one of its tabs is double-clicked. Two quick clicks on a tab did it
+  by accident, and the collapsed toolbar then floated over the top of the page and of Guiden's panel at every click,
+  in every document, until a tab was double-clicked again. A toolbar that is already collapsed in someone's browser
+  is opened again, once. It can still be collapsed from the View tab.
+
 ## 2.6.1 (7 Dec 2026)
 
 - Ubuntu's security updates applied on top of Euro-Office v9.3.8, which was built without them. Its nginx had four
