@@ -181,6 +181,9 @@ it belongs to, as it is when they type it, so give each person their own key and
   Presentation. `background.html` adds the toolbar tab and right-click menu (both defined in `scripts/menus.js`) and
   opens the panel, `index.html`, as a right-sidebar window. Editor events reach only the background frame, so it passes
   clicks, selection changes, theme changes and host options to the panel.
+- The background frame also keeps the editor's toolbar open (`scripts/toolbar.js`): the editor collapses it when a
+  tab is double-clicked, which people do by accident, and the collapsed toolbar then floats over the page and the
+  panel. The frame is on the editor's own address, so it can stop that double-click reaching the editor.
 - Editor calls from the panel are made one at a time and time out after 60 seconds, so an answer can never reach the
   wrong caller and a call the editor never answers cannot block the ones after it.
 - Writer provides explicit read, rewrite, correction, summary, drafting, translation, and document-conversion actions. Mutations show a before/after preview and revalidate the selected text before applying.
